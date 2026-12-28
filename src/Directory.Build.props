@@ -1,0 +1,35 @@
+<Project>
+	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'CSAudio.Common' or '$(MSBuildProjectName)' == 'CSAudio.Native' or '$(MSBuildProjectName)' == 'CSAudio.SDK'">
+		<IsPackable>true</IsPackable>
+		<PackageId>$(MSBuildProjectName)</PackageId>
+		<Authors>Veritera</Authors>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageProjectUrl>https://github.com/Veritera/CSAudio</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Veritera/CSAudio</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);IncludeCSAudioPackageDocuments</TargetsForTfmSpecificContentInPackage>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'CSAudio.Common'">
+		<Description>Shared Windows audio identifiers and definitions for the CSAudio libraries.</Description>
+		<PackageTags>windows;audio;apo;wasapi</PackageTags>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'CSAudio.Native'">
+		<Description>Low-level Windows audio COM interfaces and native structures for .NET.</Description>
+		<PackageTags>windows;audio;com;interop;wasapi</PackageTags>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(MSBuildProjectName)' == 'CSAudio.SDK'">
+		<Description>A .NET SDK for Windows Audio Processing Objects (APOs), with audio processing, COM activation, and registration support for NativeAOT.</Description>
+		<PackageTags>windows;audio;apo;com;nativeaot</PackageTags>
+	</PropertyGroup>
+
+	<Target Name="IncludeCSAudioPackageDocuments">
+		<ItemGroup>
+			<TfmSpecificPackageFile Include="$(MSBuildThisFileDirectory)..\README.md" PackagePath="README.md" />
+			<TfmSpecificPackageFile Include="$(MSBuildThisFileDirectory)..\LICENSE.txt" PackagePath="LICENSE.txt" />
+		</ItemGroup>
+	</Target>
+</Project>

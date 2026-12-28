@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0-windows</TargetFramework>
+		<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+		<OutputType>Library</OutputType>
+		<NativeLib>Shared</NativeLib>
+
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+		<SuppressNETCoreSdkPreviewMessage>true</SuppressNETCoreSdkPreviewMessage>
+		<_TargetFrameworkDirectories></_TargetFrameworkDirectories>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<Rootnamespace>CSAudio.Samples</Rootnamespace>
+		<PublishAot>true</PublishAot>
+		<TrimMode>partial</TrimMode>
+		<OptimizationPreference>Speed</OptimizationPreference>
+
+		<StaticallyLinkVCRuntime>true</StaticallyLinkVCRuntime>
+		<BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<StackTraceSupport>false</StackTraceSupport>
+
+		<ILLinkArgs>--disable-line-breaking</ILLinkArgs>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
+		<PublishTrimmed>true</PublishTrimmed>
+
+		<!-- Debug & Symbol Stripping -->
+		<DebuggerSupport>false</DebuggerSupport>
+		<NativeDebugSymbols>false</NativeDebugSymbols>
+		<DebugSymbols>false</DebugSymbols>
+		<DebugType>none</DebugType>
+		<StripSymbols>true</StripSymbols>
+
+		<!-- ILC Compiler Flags -->
+		<IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+		<IlcExportDotNetRuntimeDebugHeader>false</IlcExportDotNetRuntimeDebugHeader>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Veritera.Generators.CSAudio" Version="1.0.0">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\src\CSAudio.SDK\CSAudio.SDK.csproj" />
+	</ItemGroup>
+
+</Project>

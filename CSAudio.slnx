@@ -1,0 +1,18 @@
+
+<Solution>
+    <Folder Name="/Solution Items/">
+        <File Path="README.md" />
+    </Folder>
+    <Folder Name="/Samples/">
+        <Project Path="Samples/SampleAPO/SampleAPO.csproj" Id="c701af7e-d9d8-4922-b977-0aa66551a2f1" />
+    </Folder>
+    <Folder Name="/tests/">
+        <Project Path="tests/CSAudio.NativeActivation/CSAudio.NativeActivation.csproj" />
+        <Project Path="tests/CSAudio.Common.Tests/CSAudio.Common.Tests.csproj" />
+        <Project Path="tests/CSAudio.NativeActivation.Fixture/CSAudio.NativeActivation.Fixture.csproj" />
+        <Project Path="tests/CSAudio.SDK.Tests/CSAudio.SDK.Tests.csproj" />
+    </Folder>
+    <Project Path="src/CSAudio.SDK/CSAudio.SDK.csproj" Id="be267ce0-474b-4693-961f-3757bfe7bc89" />
+    <Project Path="src/CSAudio.Common/CSAudio.Common.csproj" />
+    <Project Path="src/CSAudio.Native/CSAudio.Native.csproj" />
+</Solution>

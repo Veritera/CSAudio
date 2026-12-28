@@ -1,0 +1,18 @@
+<Project>
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
+    <ProjectReference Include="..\CSAudio.NativeActivation\CSAudio.NativeActivation.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\CSAudio.NativeActivation.Fixture\CSAudio.NativeActivation.Fixture.csproj" ReferenceOutputAssembly="false" />
+    <UpToDateCheckBuilt Include="$(TargetDir)native-activation\runner\CSAudio.NativeActivation.exe" />
+    <UpToDateCheckBuilt Include="$(TargetDir)native-activation\fixture\CSAudio.NativeActivation.Fixture.dll" />
+  </ItemGroup>
+
+  <Target Name="PublishNativeActivationTestAssets" AfterTargets="Build"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(OS)' == 'Windows_NT'">
+    <MSBuild Projects="..\CSAudio.NativeActivation\CSAudio.NativeActivation.csproj"
+             Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)native-activation\runner\" />
+    <MSBuild Projects="..\CSAudio.NativeActivation.Fixture\CSAudio.NativeActivation.Fixture.csproj"
+             Targets="Publish"
+             Properties="Configuration=$(Configuration);PublishDir=$(TargetDir)native-activation\fixture\" />
+  </Target>
+</Project>

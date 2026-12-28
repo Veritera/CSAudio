@@ -1,0 +1,37 @@
+<Project>
+	<PropertyGroup Condition="'$(CSAudioBuildAnnotatedReference)' == 'true'">
+		<DefineConstants>$(DefineConstants);JETBRAINS_ANNOTATIONS</DefineConstants>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(CSAudioBuildAnnotatedReference)' != 'true'">
+		<TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);PackAnnotatedReference</TargetsForTfmSpecificContentInPackage>
+		<!-- PackageReference resolves the ref group without a legacy nuspec references group. -->
+		<NoWarn>$(NoWarn);NU5131</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Only the packaged reference assembly uses these attributes. -->
+		<PackageReference Update="JetBrains.Annotations"
+		                  ExcludeAssets="runtime"
+		                  PrivateAssets="contentfiles;analyzers;build;runtime" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(CSAudioBuildAnnotatedReference)' == 'true'">
+		<ProjectReference Update="@(ProjectReference)"
+		                  GlobalPropertiesToRemove="%(ProjectReference.GlobalPropertiesToRemove);IntermediateOutputPath;OutputPath" />
+	</ItemGroup>
+
+	<Target Name="GetAnnotatedReference" DependsOnTargets="Build" Returns="$(TargetRefPath)" />
+
+	<Target Name="PackAnnotatedReference">
+		<MSBuild Projects="$(MSBuildProjectFullPath)"
+		         Targets="GetAnnotatedReference"
+		         Properties="CSAudioBuildAnnotatedReference=true;GeneratePackageOnBuild=false;IntermediateOutputPath=$(IntermediateOutputPath)annotated\;OutputPath=$(OutputPath)annotated\">
+			<Output TaskParameter="TargetOutputs" ItemName="_AnnotatedReferenceAssembly" />
+		</MSBuild>
+		<ItemGroup>
+			<TfmSpecificPackageFile Include="@(_AnnotatedReferenceAssembly);$(TargetDir)$(AssemblyName).xml"
+			                        PackagePath="ref/$(TargetFramework.Split('-')[0])-$(TargetPlatformIdentifier.ToLowerInvariant())$(TargetPlatformVersion)/" />
+		</ItemGroup>
+	</Target>
+</Project>

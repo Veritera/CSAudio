@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  workflow_call:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Restore & Build
+        run: dotnet build CSAudio.slnx -c ${{ matrix.configuration }} -warnaserror:CS1591,MSB3270
+
+      - name: Run Unit Tests
+        run: dotnet test --solution CSAudio.slnx -c ${{ matrix.configuration }} --no-build

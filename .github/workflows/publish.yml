@@ -1,0 +1,61 @@
+name: Publish NuGet Packages
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  build-and-test:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: build-and-test
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Build & Pack NuGet Packages
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = "${{ github.event.release.tag_name }}".TrimStart('v')
+
+          if ([string]::IsNullOrWhiteSpace($version)) {
+            throw "Release tag name is empty."
+          }
+
+          dotnet build CSAudio.slnx -c Release -p:Version=$version -warnaserror:CS1591,MSB3270
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          dotnet pack src/CSAudio.Common/CSAudio.Common.csproj -c Release --no-build -p:Version=$version -o .\nupkgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          dotnet pack src/CSAudio.Native/CSAudio.Native.csproj -c Release --no-build -p:Version=$version -o .\nupkgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          # Ohne --no-build, damit die annotierte Referenzassembly (ref) fehlerfrei gebaut wird (NETSDK1085)
+          dotnet pack src/CSAudio.SDK/CSAudio.SDK.csproj -c Release -p:Version=$version -o .\nupkgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      #- name: NuGet Login (Trusted Publishing)
+      #  id: nuget-login
+      #  uses: NuGet/login@v1
+      #  with:
+      #    user: Veritera
+
+      - name: Push to NuGet.org
+        shell: pwsh
+        # trusted publishing workaround
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        # run: dotnet nuget push .\nupkgs\*.nupkg --api-key ${{ steps.nuget-login.outputs.NUGET_API_KEY }} --source https://nuget.org --skip-duplicate
+        run: dotnet nuget push .\nupkgs\*.nupkg --api-key "$env:NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
